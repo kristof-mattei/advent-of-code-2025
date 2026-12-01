@@ -1,5 +1,3 @@
-use std::vec::Vec;
-
 use advent_of_code_2025::shared::grids::GridIter as _;
 use advent_of_code_2025::shared::grids::grid::Grid;
 use advent_of_code_2025::shared::{PartSolution, Parts};
@@ -38,7 +36,7 @@ fn parse_input(input: &str) -> Grid<Part> {
         })
         .collect::<Vec<_>>();
 
-    Grid::new(lines)
+    Grid::new(lines).unwrap_or_else(|_| panic!("Row length differs"))
 }
 
 fn split_beam(grid: &Grid<Part>) -> usize {

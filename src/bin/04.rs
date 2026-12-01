@@ -24,7 +24,7 @@ fn parse_input(input: &str) -> Grid<Space> {
         })
         .collect::<Vec<Vec<Space>>>();
 
-    Grid::new(data)
+    Grid::new(data).unwrap_or_else(|_| panic!("Row length differs"))
 }
 
 fn remove(parsed: &mut Grid<Space>) -> usize {
