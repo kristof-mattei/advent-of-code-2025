@@ -1,5 +1,4 @@
 use std::cmp::Reverse;
-use std::vec::Vec;
 
 use advent_of_code_2025::shared::{PartSolution, Parts};
 use hashbrown::{HashMap, HashSet};
@@ -22,9 +21,11 @@ fn parse_input(input: &str) -> Vec<(isize, isize, isize)> {
         .collect()
 }
 
-fn distance((x1, y1, z1): (isize, isize, isize), (x2, y2, z2): (isize, isize, isize)) -> f64 {
-    #![expect(clippy::cast_precision_loss, reason = "General order only")]
-    (((x2 - x1).pow(2) + (y2 - y1).pow(2) + (z2 - z1).pow(2)) as f64).sqrt()
+fn squared_distance(
+    (x1, y1, z1): (isize, isize, isize),
+    (x2, y2, z2): (isize, isize, isize),
+) -> isize {
+    (x2 - x1).pow(2) + (y2 - y1).pow(2) + (z2 - z1).pow(2)
 }
 
 fn find_closest<const L: usize>(junction_boxes: &[(isize, isize, isize)]) -> usize {
@@ -81,7 +82,7 @@ fn find_closest<const L: usize>(junction_boxes: &[(isize, isize, isize)]) -> usi
     top_3_multiplied
 }
 
-type Pairs = Vec<(((isize, isize, isize), (isize, isize, isize)), f64)>;
+type Pairs = Vec<(((isize, isize, isize), (isize, isize, isize)), isize)>;
 
 fn build_pairs_and_sort(junction_boxes: &&[(isize, isize, isize)]) -> Pairs {
     let mut pairs = HashMap::with_capacity(junction_boxes.len() * (junction_boxes.len() / 2));
@@ -91,12 +92,12 @@ fn build_pairs_and_sort(junction_boxes: &&[(isize, isize, isize)]) -> Pairs {
             let p1 = junction_boxes[i];
             let p2 = junction_boxes[j];
 
-            pairs.insert((p1, p2), distance(p1, p2));
+            pairs.insert((p1, p2), squared_distance(p1, p2));
         }
     }
 
     let mut pairs = pairs.into_iter().collect::<Vec<_>>();
-    pairs.sort_unstable_by(|&(_, ref d1), &(_, ref d2)| f64::total_cmp(d1, d2));
+    pairs.sort_unstable_by_key(|&(_, squared_distance)| squared_distance);
 
     pairs
 }
@@ -154,9 +155,7 @@ fn find_closest_until(junction_boxes: &[(isize, isize, isize)]) -> isize {
         }
     }
 
-    last_merge_pair
-        .map(|((lx, _, _), (rx, _, _))| lx * rx)
-        .unwrap_or_default()
+    last_merge_pair.map_or_default(|((lx, _, _), (rx, _, _))| lx * rx)
 }
 
 impl Parts for Solution {
@@ -181,7 +180,7 @@ impl Parts for Solution {
 mod test {
     mod part_1 {
 
-        use advent_of_code_2025::shared::solution::read_file;
+        use advent_of_code_2025::shared::solution::read_file_examples;
         use advent_of_code_2025::test_part_1;
 
         use crate::{DAY, find_closest, parse_input};
@@ -193,7 +192,7 @@ mod test {
 
         #[test]
         fn example() {
-            let input: &str = &read_file("examples", &DAY);
+            let input: &str = &read_file_examples(&DAY);
             let junction_boxes = parse_input(input);
 
             let result = find_closest::<10>(&junction_boxes);

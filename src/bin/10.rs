@@ -1,5 +1,4 @@
 use std::collections::VecDeque;
-use std::vec::Vec;
 
 use advent_of_code_2025::shared::{PartSolution, Parts};
 use hashbrown::HashSet;
@@ -77,7 +76,7 @@ fn solve_single_machine_indicators(
     &Machine {
         ref indicators,
         ref schematics,
-        joltage: _,
+        ..
     }: &Machine,
 ) -> usize {
     let bits: usize = indicators.len();

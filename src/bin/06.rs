@@ -1,5 +1,3 @@
-use std::vec::Vec;
-
 use advent_of_code_2025::shared::{PartSolution, Parts};
 
 advent_of_code_2025::solution!(6_891_729_672_676_u64, 9_770_311_947_567_u64);
@@ -142,7 +140,7 @@ fn process_input_right_to_left_columns(numbers: &[Vec<u64>], instructions: &[Ins
 
         println!(
             "{} {:?} = {}",
-            instruction, &numbers[index], intermediate_sum
+            instruction, numbers[index], intermediate_sum
         );
 
         total += intermediate_sum;

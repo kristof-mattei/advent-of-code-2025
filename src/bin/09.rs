@@ -1,5 +1,3 @@
-use std::vec::Vec;
-
 use advent_of_code_2025::shared::{PartSolution, Parts};
 
 advent_of_code_2025::solution!(4_776_100_539_usize, 1_476_550_548_usize);
