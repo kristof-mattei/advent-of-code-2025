@@ -1,6 +1,6 @@
-use advent_of_code_2025::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 
-advent_of_code_2025::solution!(6_891_729_672_676_u64, 9_770_311_947_567_u64);
+advent_of_code::solution!(6_891_729_672_676_u64, 9_770_311_947_567_u64);
 
 enum Instruction {
     Times,
@@ -170,7 +170,7 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2025::{test_example_part_1, test_part_1};
+        use advent_of_code::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
@@ -184,7 +184,7 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2025::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {

@@ -1,6 +1,6 @@
-use advent_of_code_2025::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 
-advent_of_code_2025::solution!(1031, 5831);
+advent_of_code::solution!(1031, 5831);
 
 #[derive(Debug)]
 enum Instruction {
@@ -113,7 +113,7 @@ mod test {
 
     mod part_1 {
 
-        use advent_of_code_2025::{test_example_part_1, test_part_1};
+        use advent_of_code::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
@@ -127,7 +127,7 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2025::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {

@@ -1,8 +1,8 @@
 use std::collections::BTreeMap;
 
-use advent_of_code_2025::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 
-advent_of_code_2025::solution!(756_u64, 355_555_479_253_787_usize);
+advent_of_code::solution!(756_u64, 355_555_479_253_787_usize);
 
 fn parse_input(input: &str) -> (BTreeMap<u64, u64>, Vec<u64>) {
     let (raw_fresh_ranges, raw_ingredients) = input.split_once("\n\n").unwrap();
@@ -84,7 +84,7 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2025::{test_example_part_1, test_part_1};
+        use advent_of_code::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
@@ -98,7 +98,7 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2025::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {
