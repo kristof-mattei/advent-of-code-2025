@@ -1,9 +1,9 @@
-use advent_of_code_2025::shared::grids::GridIter as _;
-use advent_of_code_2025::shared::grids::grid::Grid;
-use advent_of_code_2025::shared::{PartSolution, Parts};
+use advent_of_code::grids::GridIter as _;
+use advent_of_code::grids::grid::Grid;
+use advent_of_code::{PartSolution, Parts};
 use hashbrown::{HashMap, HashSet};
 
-advent_of_code_2025::solution!(1626_u64, 48_989_920_237_096_u64);
+advent_of_code::solution!(1626_u64, 48_989_920_237_096_u64);
 
 enum Part {
     Start,
@@ -135,7 +135,7 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2025::{test_example_part_1, test_part_1};
+        use advent_of_code::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
@@ -149,7 +149,7 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2025::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {

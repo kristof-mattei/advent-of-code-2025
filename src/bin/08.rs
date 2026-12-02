@@ -1,9 +1,9 @@
 use std::cmp::Reverse;
 
-use advent_of_code_2025::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 use hashbrown::{HashMap, HashSet};
 
-advent_of_code_2025::solution!(122_430_isize, 8_135_565_324_isize);
+advent_of_code::solution!(122_430_isize, 8_135_565_324_isize);
 
 fn parse_input(input: &str) -> Vec<(isize, isize, isize)> {
     input
@@ -180,8 +180,8 @@ impl Parts for Solution {
 mod test {
     mod part_1 {
 
-        use advent_of_code_2025::shared::solution::read_file_examples;
-        use advent_of_code_2025::test_part_1;
+        use advent_of_code::solution::read_file_examples;
+        use advent_of_code::test_part_1;
 
         use crate::{DAY, find_closest, parse_input};
 
@@ -202,7 +202,7 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2025::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {

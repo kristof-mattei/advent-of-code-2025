@@ -1,6 +1,6 @@
-use advent_of_code_2025::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 
-advent_of_code_2025::solution!(492_usize);
+advent_of_code::solution!(492_usize);
 
 #[expect(unused, reason = "Problem can be solved without")]
 struct Shape(Vec<Vec<bool>>);
@@ -85,7 +85,7 @@ impl Parts for Solution {
 #[cfg(test)]
 mod test {
     mod part_1 {
-        use advent_of_code_2025::test_part_1;
+        use advent_of_code::test_part_1;
 
         #[test]
         fn outcome() {

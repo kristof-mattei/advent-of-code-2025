@@ -1,8 +1,8 @@
 use std::mem::swap;
 
-use advent_of_code_2025::shared::{PartSolution, Parts};
+use advent_of_code::{PartSolution, Parts};
 
-advent_of_code_2025::solution!(17229_u64, 170_520_923_035_051_u64);
+advent_of_code::solution!(17229_u64, 170_520_923_035_051_u64);
 
 fn parse_input(input: &str) -> Vec<Vec<u8>> {
     input
@@ -71,7 +71,7 @@ mod test {
 
     mod part_1 {
 
-        use advent_of_code_2025::{test_example_part_1, test_part_1};
+        use advent_of_code::{test_example_part_1, test_part_1};
 
         #[test]
         fn outcome() {
@@ -85,7 +85,7 @@ mod test {
     }
 
     mod part_2 {
-        use advent_of_code_2025::{test_example_part_2, test_part_2};
+        use advent_of_code::{test_example_part_2, test_part_2};
 
         #[test]
         fn outcome() {
