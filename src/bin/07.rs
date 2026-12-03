@@ -49,7 +49,7 @@ fn split_beam(grid: &Grid<Part>) -> usize {
     let mut processed = HashSet::new();
 
     while let Some(beam) = beams.pop() {
-        if beam.0 == grid.get_row_length() - 1 {
+        if beam.0 == grid.get_row_count() - 1 {
             // end of the line for this beam
             continue;
         }
@@ -85,7 +85,7 @@ fn split_beam_all_times(grid: &mut Grid<Part>) -> usize {
             return *v;
         }
 
-        if beam.0 == grid.get_row_length() - 1 {
+        if beam.0 == grid.get_row_count() - 1 {
             // end of the line for this beam
             return 1;
         }
